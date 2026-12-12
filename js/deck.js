@@ -64,7 +64,7 @@
     step = st;
     var s = slides[i];
     deck.classList.toggle("on-map", !!s.dataset.map);
-    deck.classList.toggle("on-light", s.classList.contains("slide-date"));
+    deck.classList.toggle("on-light", s.hasAttribute("data-light"));
 
     if (s.dataset.zoom) applyStep(s, st, true);
     if (s.dataset.map) mapEnter(s, dir); else mapLeave();
@@ -162,9 +162,9 @@
               layers: [
                 { id: "sat", type: "raster", source: "sat" },
                 { id: "labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } },
-                { id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#DEBE78", "line-width": 10, "line-opacity": 0.25, "line-blur": 6 } },
-                { id: "route", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#DEBE78", "line-width": 3 } },
-                { id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 6, "circle-color": "#DEBE78", "circle-stroke-color": "#06140F", "circle-stroke-width": 2, "circle-opacity": 0, "circle-stroke-opacity": 0 } }
+                { id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#F9A5B5", "line-width": 10, "line-opacity": 0.25, "line-blur": 6 } },
+                { id: "route", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#F9A5B5", "line-width": 3 } },
+                { id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 6, "circle-color": "#F9A5B5", "circle-stroke-color": "#2A201C", "circle-stroke-width": 2, "circle-opacity": 0, "circle-stroke-opacity": 0 } }
               ]
             },
             center: [10, 32],
@@ -172,7 +172,7 @@
             interactive: false,
             attributionControl: { compact: true },
             fadeDuration: 0,
-            maxTileCacheSize: 800
+            maxTileCacheSize: 300
           });
           map.on("error", function () { /* tile mancanti: ignora */ });
           map.on("load", function () {
@@ -232,8 +232,15 @@
   }
 
   function small() { return window.innerWidth < 700; }
+  function venueOffset() { return [0, small() ? -110 : -40]; }
+  function venueZoom() { return small() ? 15.2 : 16; }
+  // vista finale, inclinata in 3D
   function venueView() {
-    return { center: [C.venue.lng, C.venue.lat], zoom: small() ? 15.2 : 16, pitch: 55, bearing: -25, offset: [0, small() ? -110 : -40] };
+    return { center: [C.venue.lng, C.venue.lat], zoom: venueZoom(), pitch: 55, bearing: -25, offset: venueOffset() };
+  }
+  // stessa vista ma piatta: il volo arriva così, l'inclinazione si aggiunge dopo
+  function venueFlat(z) {
+    return { center: [C.venue.lng, C.venue.lat], zoom: z || venueZoom(), pitch: 0, bearing: 0, offset: venueOffset() };
   }
   function routeView() {
     var cam = map.cameraForBounds([[C.route.from.lng, C.route.to.lat], [C.route.to.lng, C.route.from.lat]], {
@@ -242,33 +249,47 @@
     if (!cam) return { center: [22, 22], zoom: 2, pitch: 0, bearing: 0 };
     return { center: cam.center, zoom: Math.min(cam.zoom, 3.2), pitch: 0, bearing: 0 };
   }
-
+  function routeClose() {
+    var r = routeView();
+    return Object.assign({}, r, { zoom: r.zoom + 0.9 });
+  }
   function startView() {
     return { center: [-5, 38], zoom: small() ? 0.9 : 1.4, pitch: 0, bearing: 0 };
   }
 
-  // Mentre si guardano copertina e data, la mappa (ancora invisibile) passa
-  // dal borgo, dalla rotta e dal globo: così le immagini satellitari sono già
-  // scaricate quando servono, e i voli non mostrano buchi.
+  // Mentre si guardano copertina e data, la mappa (ancora invisibile) scarica
+  // le immagini che serviranno: il globo, una "scala" di zoom sopra il borgo
+  // (così durante la discesa c'è sempre un livello pronto) e la vista della rotta.
   var preloading = false;
   function preload(m) {
     preloading = true;
-    var mid = function (z) { return { center: [C.venue.lng, C.venue.lat], zoom: z, pitch: 30, bearing: -10 }; };
-    var views = [venueView(), mid(10), mid(6), routeView(), startView()], i = 0;
+    var views = [startView(), venueFlat(4), venueFlat(6), venueFlat(8), venueFlat(10), venueFlat(12), venueFlat(14),
+                 venueFlat(), venueView(), routeClose(), routeView()];
+    var i = 0;
     (function nextView() {
       if (!preloading || i >= views.length) { preloading = false; return; }
       m.jumpTo(views[i++]);
       var done = false;
       var go = function () { if (done) return; done = true; clearTimeout(t); nextView(); };
-      var t = setTimeout(go, 2500);
+      var t = setTimeout(go, 2000);
       m.once("idle", go);
     })();
   }
 
   // i nomi dei luoghi sono un secondo strato di immagini: li nascondiamo
-  // durante i voli (metà dei download) e li mostriamo all'arrivo
+  // durante il volo e li mostriamo all'arrivo
   function labels(on) {
     if (map) map.setLayoutProperty("labels", "visibility", on ? "visible" : "none");
+  }
+  function cut(on) {
+    document.getElementById("deckMap").classList.toggle("is-cut", on);
+  }
+  function idleOr(ms) {
+    return new Promise(function (resolve) {
+      var done = false, fin = function () { if (!done) { done = true; resolve(); } };
+      map.once("idle", fin);
+      setTimeout(fin, ms);
+    });
   }
 
   function flyThen(tok, opts) {
@@ -279,8 +300,9 @@
   }
 
   function land(s) { s.classList.add("is-landed"); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
-  var VENUE_FLIGHT = 4200, ROUTE_FLIGHT = 2600, ROUTE_DRAW = 1400;
+  var VENUE_FLIGHT = 3800, VENUE_TILT = 1500, ROUTE_DRAW = 1500;
 
   function mapEnter(s, dir) {
     var tok = ++mapToken;
@@ -290,53 +312,66 @@
       preloading = false;
       m.resize();
       m.stop();
+      cut(false);
+      var pin = marker.getElement();
 
+      /* --- dal globo al borgo: volo piatto, poi inclinazione 3D --- */
       if (s.dataset.map === "venue") {
         setRoute(0);
         if (dir < 0 || reduce) {
           m.jumpTo(venueView());
           labels(true);
-          marker.getElement().style.opacity = "1";
+          pin.style.opacity = "1";
           land(s);
           return;
         }
-        marker.getElement().style.opacity = "0";
+        pin.style.opacity = "0";
         labels(false);
         m.jumpTo(startView());
-        wait(250).then(function () {
+        wait(200).then(function () {
           if (tok !== mapToken) return;
-          // il riquadro compare poco prima dell'atterraggio, non dopo
-          setTimeout(function () {
-            if (tok !== mapToken) return;
-            marker.getElement().style.opacity = "1";
-            labels(true);
-            land(s);
-          }, VENUE_FLIGHT * 0.78);
-          return flyThen(tok, Object.assign(venueView(), { duration: VENUE_FLIGHT, curve: 1.42, essential: true }));
+          return flyThen(tok, Object.assign(venueFlat(), { duration: VENUE_FLIGHT, curve: 1.42, essential: true }));
+        }).then(function (ok) {
+          if (!ok) return;
+          labels(true);
+          pin.style.opacity = "1";
+          land(s);
+          m.easeTo(Object.assign(venueView(), { duration: VENUE_TILT, easing: easeOut }));
+          return new Promise(function (r) { m.once("moveend", function () { r(tok === mapToken); }); });
         }).then(function (ok) {
           if (!ok) return;
           m.easeTo({ bearing: m.getBearing() + 35, duration: 40000, easing: function (t) { return t; } });
         });
       }
 
+      /* --- dal borgo alla rotta: dissolvenza sul globo, niente volo lungo --- */
       if (s.dataset.map === "route") {
-        marker.getElement().style.opacity = "0";
+        pin.style.transition = "none";
+        pin.style.opacity = "0";
+        pin.offsetWidth;
+        pin.style.transition = "opacity .6s";
+        labels(true);
         if (dir < 0 || reduce) {
           m.jumpTo(routeView());
-          labels(true);
           setRoute(1);
           land(s);
           return;
         }
         setRoute(0);
-        labels(false);
-        flyThen(tok, Object.assign(routeView(), { duration: ROUTE_FLIGHT, curve: 1.2, essential: true }))
-          .then(function (ok) {
-            if (!ok) return;
-            labels(true);
-            land(s);
-            drawRoute(tok, ROUTE_DRAW);
-          });
+        cut(true);
+        m.easeTo({ zoom: m.getZoom() - 1.3, pitch: 0, duration: 450, easing: function (t) { return t * t; } });
+        wait(460).then(function () {
+          if (tok !== mapToken) return;
+          m.stop();
+          m.jumpTo(routeClose());
+          return idleOr(900);
+        }).then(function () {
+          if (tok !== mapToken) return;
+          cut(false);
+          m.easeTo(Object.assign(routeView(), { duration: 1700, easing: easeOut }));
+          setTimeout(function () { if (tok === mapToken) land(s); }, 350);
+          drawRoute(tok, ROUTE_DRAW);
+        });
       }
     }).catch(function () {
       // niente WebGL o niente rete: mostra comunque il testo
@@ -346,7 +381,7 @@
 
   function mapLeave() {
     mapToken++;
-    if (map) map.stop();
+    if (map) { map.stop(); cut(false); }
   }
 
   /* ---------- apertura / chiusura ---------- */
