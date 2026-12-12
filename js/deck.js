@@ -162,9 +162,9 @@
               layers: [
                 { id: "sat", type: "raster", source: "sat" },
                 { id: "labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } },
-                { id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#CBDD5A", "line-width": 10, "line-opacity": 0.25, "line-blur": 6 } },
-                { id: "route", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#CBDD5A", "line-width": 3 } },
-                { id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 6, "circle-color": "#CBDD5A", "circle-stroke-color": "#06140F", "circle-stroke-width": 2, "circle-opacity": 0, "circle-stroke-opacity": 0 } }
+                { id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#DEBE78", "line-width": 10, "line-opacity": 0.25, "line-blur": 6 } },
+                { id: "route", type: "line", source: "route", layout: { "line-cap": "round" }, paint: { "line-color": "#DEBE78", "line-width": 3 } },
+                { id: "ends", type: "circle", source: "ends", paint: { "circle-radius": 6, "circle-color": "#DEBE78", "circle-stroke-color": "#06140F", "circle-stroke-width": 2, "circle-opacity": 0, "circle-stroke-opacity": 0 } }
               ]
             },
             center: [10, 32],

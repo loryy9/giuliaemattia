@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#0F2E26">
   <meta property="og:title" content="Giulia & Mattia si sposano">
   <meta property="og:description" content="Venerdì 27 agosto 2027 · Borgo San Cristoforo 1472, Oleggio">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E26'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' text-anchor='middle' fill='%23CBDD5A'%3EG%26amp;M%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="img/logo/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet">
@@ -28,10 +29,10 @@
     <section class="slide slide-cover" data-portal-exit>
       <img class="cover-photo" src="img/coppia.jpg" alt="" onerror="this.remove()">
       <div class="cover-inner">
-        <p class="eyebrow">Venerdì 27 agosto 2027</p>
-        <h1 class="names">
+        <img class="cover-logo" src="img/logo/logo-chiaro.png" alt="Monogramma di Giulia e Mattia, 27.08.2027" data-portal>
+        <h1 class="names names--cover">
           <span>Giulia</span>
-          <span class="amp" data-portal>&amp;</span>
+          <span class="amp">&amp;</span>
           <span>Mattia</span>
         </h1>
         <p class="cover-sub">si sposano, e vorrebbero raccontarvi come andrà.</p>
@@ -121,7 +122,7 @@
         <h2>Ci sarai?</h2>
         <p>Rispondete entro il <span data-rsvp-deadline>31 maggio 2027</span>. Basta una persona per tutta la famiglia.</p>
         <div class="end-actions">
-          <button class="btn btn-lime" type="button" data-deck-goto="#rsvp">Rispondi ora</button>
+          <button class="btn btn-oro" type="button" data-deck-goto="#rsvp">Rispondi ora</button>
           <button class="btn btn-ghost" type="button" data-deck-close>Vai al sito</button>
         </div>
       </div>
@@ -149,7 +150,7 @@
      SITO "NORMALE"
      ============================================================ -->
 <header class="topbar">
-  <a class="mono" href="#top" aria-label="Inizio">G<span>&amp;</span>M</a>
+  <a class="brand" href="#top" aria-label="Inizio"><img src="img/logo/logo-oro.png" alt=""><span>Giulia &amp; Mattia</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" class="menu">
     <a href="#giorno">Il giorno</a>
@@ -176,10 +177,13 @@
         <button class="btn btn-line" type="button" data-deck-open>Rivedi la presentazione</button>
       </div>
     </div>
+    <div class="hero-side">
+    <img class="hero-logo" src="img/logo/logo-oro.png" alt="Monogramma di Giulia e Mattia">
     <div class="countdown" data-countdown-grid aria-label="Conto alla rovescia">
       <div><b data-cd="d">000</b><span>giorni</span></div>
       <div><b data-cd="h">00</b><span>ore</span></div>
       <div><b data-cd="m">00</b><span>minuti</span></div>
+    </div>
     </div>
   </section>
 
@@ -352,7 +356,7 @@
 </main>
 
 <footer class="footer">
-  <p class="mono mono--big">G<span>&amp;</span>M</p>
+  <img class="footer-logo" src="img/logo/logo-chiaro.png" alt="Monogramma di Giulia e Mattia">
   <p>27 · 08 · 2027</p>
   <details class="credits">
     <summary>Crediti foto</summary>

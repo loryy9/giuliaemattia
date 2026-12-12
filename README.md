@@ -19,6 +19,7 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
 | `js/deck.js` | La presentazione e la mappa animata |
 | `js/site.js` | Menu, conto alla rovescia, modulo di conferma |
 | `css/style.css` | Grafica |
+| `img/logo/` | Il monogramma MG ricavato dal PDF, in due ori (scuro per fondi chiari, chiaro per il verde) + favicon |
 | `img/kenya/` | Foto del viaggio (Wikimedia Commons, licenze libere: crediti nel footer) |
 
 ## Da completare
