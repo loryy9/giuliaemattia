@@ -35,24 +35,25 @@
           <span class="amp">&amp;</span>
           <span>Mattia</span>
         </h1>
-        <p class="cover-sub">si sposano, e vorrebbero raccontarvi come andrà.</p>
+        <p class="cover-sub">…ci sposiamo…</p>
       </div>
     </section>
 
-    <!-- 2. La data -->
+    <!-- 2. La data, con il conto alla rovescia sopra -->
     <section class="slide slide-date">
       <div class="date-block">
+        <p class="date-count" data-countdown>&nbsp;</p>
+        <p class="date-intro">Vi aspettiamo…</p>
         <p class="date-day">Venerdì</p>
         <p class="date-num">27</p>
         <p class="date-month">agosto <span>2027</span></p>
       </div>
-      <p class="date-count" data-countdown>&nbsp;</p>
     </section>
 
     <!-- 3. Dove: volo dal globo al borgo -->
     <section class="slide slide-map" data-map="venue">
       <div class="map-card">
-        <p class="eyebrow">Dove</p>
+        <p class="eyebrow">Presso</p>
         <h2>Borgo San Cristoforo <span>1472</span></h2>
         <p>Via Vecchia Ticino 16, Oleggio (NO)<br>Ingresso ospiti da Via Strera 101</p>
       </div>
@@ -62,60 +63,97 @@
     <section class="slide slide-program" data-light>
       <div class="program-wrap">
         <div class="program-intro">
-          <p class="eyebrow">Il borgo</p>
-          <h2>Una stazione di posta sul Ticino, dal 1472.</h2>
-          <p>Qui si fermavano i barcaioli che traghettavano pellegrini, animali e merci da una sponda all'altra. C'è una piccola chiesa, una piazzetta, un vigneto e tanto verde intorno.</p>
+          <p class="eyebrow">Il Borgo</p>
+          <h2>Una tenuta immersa nel verde, con un'atmosfera suggestiva ed elegante.</h2>
         </div>
         <ol class="timeline">
-          <li><time>16:30</time><span>Cerimonia</span></li>
-          <li><time>18:00</time><span>Aperitivo in piazzetta</span></li>
-          <li><time>20:00</time><span>Cena</span></li>
-          <li><time>22:30</time><span>Torta, e poi si balla</span></li>
+          <li><time>16:30</time><span>Cerimonia in loco</span><small>Si consiglia l'arrivo con almeno 15 minuti di anticipo</small></li>
+          <li><time>17:30</time><span>Aperitivo</span></li>
+          <li><time>19:30</time><span>Cena</span></li>
+          <li><time>22:00</time><span>Taglio della torta, e poi si balla</span></li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. Partenza: rotta Malpensa → Nairobi -->
+    <!-- 5. Luna di miele: rotta Malpensa → Mombasa -->
     <section class="slide slide-map" data-map="route">
       <div class="map-card map-card--route">
-        <p class="eyebrow">E poi partiamo</p>
-        <h2>Kenya</h2>
-        <p class="route-dates"><span>29.08</span><svg viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5h37m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>12.09.2027</span></p>
-        <p>Da Malpensa, che è a dieci chilometri dal borgo, fino a Nairobi. Due settimane tra parchi e oceano.</p>
+        <p class="eyebrow">La nostra luna di miele</p>
+        <h2>Hakuna Matata!</h2>
+        <p class="route-dates"><span>05.09</span><svg viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5h37m-5-4 5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>20.09.2027</span></p>
+        <p>Benvenuti in Kenya, dove la savana incontra l'oceano, la natura sorprende a ogni orizzonte e la vita segue il ritmo della meraviglia.</p>
       </div>
     </section>
 
-    <!-- 6. Amboseli: zoom nella foto -->
-    <section class="slide slide-zoom" data-zoom='[{"x":0.5,"y":0.5,"s":1},{"x":0.37,"y":0.6,"s":2.5},{"x":0.8,"y":0.24,"s":2.7}]'>
-      <div class="zoom-stage"><img src="img/kenya/amboseli-kilimanjaro.jpg" alt="Elefanti nel parco di Amboseli con il Kilimanjaro sullo sfondo" decoding="async"></div>
+    <!-- 6. Programma del viaggio -->
+    <section class="slide slide-program slide-itinerary" data-light>
+      <div class="program-wrap">
+        <div class="program-intro">
+          <p class="eyebrow">La luna di miele</p>
+          <h2>Il programma</h2>
+        </div>
+        <ol class="timeline">
+          <li><time>Giorno 1</time><span>Volo</span></li>
+          <li><time>Giorni 2–3</time><span>Safari Tsavo Est – Taita Hills</span></li>
+          <li><time>Giorno 4</time><span>Spostamento al villaggio Garoda, per goderci il mare e le spiagge</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Tsavo: dagli elefanti al campo tendato -->
+    <section class="slide slide-zoom" data-zoom='[{"i":0,"x":0.5,"y":0.5,"s":1},{"i":1,"x":0.5,"y":0.55,"s":1.12}]'>
+      <div class="zoom-stage">
+        <img src="img/kenya/tsavo-elefanti.jpg" alt="Elefanti rossi nel parco dello Tsavo Est" decoding="async">
+        <img src="img/kenya/campo-tendato.jpg" alt="Una tenda di un campo tendato nella savana" decoding="async">
+      </div>
       <div class="zoom-caps">
-        <p><b>Amboseli</b> · giorni 3–5<br>Il parco più vicino al confine con la Tanzania.</p>
-        <p>Le famiglie di elefanti attraversano la palude ogni mattina, sempre con lo stesso ordine.</p>
-        <p>Il Kilimanjaro è in Tanzania, ma la vista migliore è da questa parte.</p>
+        <p><b>Safari Tsavo Est – Taita Hills</b><br>Un safari alla ricerca di elefanti, zebre, bufali, giraffe e leoni!</p>
+        <p>Un pernottamento nel campo tendato ci farà vivere un'esperienza indimenticabile!</p>
       </div>
     </section>
 
-    <!-- 7. Maasai Mara: zoom sulla mongolfiera -->
-    <section class="slide slide-zoom" data-zoom='[{"x":0.5,"y":0.5,"s":1},{"x":0.495,"y":0.42,"s":2.6}]'>
-      <div class="zoom-stage"><img src="img/kenya/mara-mongolfiere.jpg" alt="Mongolfiere sopra la savana del Maasai Mara" decoding="async"></div>
-      <div class="zoom-caps">
-        <p><b>Maasai Mara</b> · giorni 7–10<br>Tra agosto e settembre qui passa la grande migrazione.</p>
-        <p>Noi la guardiamo da lassù: volo in mongolfiera all'alba, colazione nella savana.</p>
-      </div>
-    </section>
-
-    <!-- 8. Il resto del viaggio -->
+    <!-- 8. Gli animali del safari -->
     <section class="slide slide-mosaic">
       <div class="mosaic">
-        <figure class="m1"><img src="img/kenya/nairobi-giraffe.jpg" alt="Giraffa al Giraffe Centre di Nairobi" loading="lazy"><figcaption><b>Nairobi</b> giorni 1–2 · il Giraffe Centre</figcaption></figure>
-        <figure class="m2"><img src="img/kenya/nakuru-fenicotteri.jpg" alt="Fenicotteri sul lago Nakuru" loading="lazy"><figcaption><b>Lago Nakuru</b> giorno 6 · fenicotteri</figcaption></figure>
-        <figure class="m3"><img src="img/kenya/mara-leoni.jpg" alt="Famiglia di leoni nel Maasai Mara" loading="lazy"><figcaption><b>Maasai Mara</b> safari</figcaption></figure>
-        <figure class="m4"><img src="img/kenya/lamu-dhow.jpg" alt="Un dhow a vela a Lamu" loading="lazy"><figcaption><b>Lamu</b> giorni 11–12 · in dhow</figcaption></figure>
-        <figure class="m5"><img src="img/kenya/diani-spiaggia.jpg" alt="Spiaggia di Diani" loading="lazy"><figcaption><b>Diani</b> giorni 13–15 · oceano</figcaption></figure>
+        <figure class="m1"><img src="img/kenya/tsavo-elefante-rosso.jpg" alt="Elefante rosso dello Tsavo" loading="lazy"><figcaption><b>Elefanti</b></figcaption></figure>
+        <figure class="m2"><img src="img/kenya/tsavo-zebre.jpg" alt="Zebre nello Tsavo Est" loading="lazy"><figcaption><b>Zebre</b></figcaption></figure>
+        <figure class="m3"><img src="img/kenya/tsavo-bufalo.jpg" alt="Bufalo nello Tsavo" loading="lazy"><figcaption><b>Bufali</b></figcaption></figure>
+        <figure class="m4"><img src="img/kenya/tsavo-giraffe.jpg" alt="Giraffe nello Tsavo Est" loading="lazy"><figcaption><b>Giraffe</b></figcaption></figure>
+        <figure class="m5"><img src="img/kenya/tsavo-leoni.jpg" alt="Leonessa con i cuccioli nello Tsavo Est" loading="lazy"><figcaption><b>Leoni</b></figcaption></figure>
       </div>
     </section>
 
-    <!-- 9. RSVP -->
+    <!-- 9. La migrazione -->
+    <section class="slide slide-zoom" data-zoom='[{"x":0.5,"y":0.5,"s":1}]'>
+      <div class="zoom-stage"><img src="img/kenya/migrazione.jpg" alt="Gnu in migrazione che attraversano un fiume" decoding="async"></div>
+      <div class="zoom-caps">
+        <p>Tra agosto e settembre passa la grande migrazione.</p>
+      </div>
+    </section>
+
+    <!-- 10. Il mare -->
+    <section class="slide slide-zoom" data-zoom='[{"x":0.5,"y":0.5,"s":1}]'>
+      <div class="zoom-stage"><img src="img/kenya/watamu-spiaggia.jpg" alt="Spiaggia bianca e oceano a Watamu" decoding="async"></div>
+      <div class="zoom-caps">
+        <p><b>Villaggio Garoda</b><br>Il mare e le spiagge dell'oceano Indiano.</p>
+      </div>
+    </section>
+
+    <!-- 11. Altre escursioni -->
+    <section class="slide slide-mosaic">
+      <div class="mosaic-wrap">
+        <p class="eyebrow">Altre escursioni</p>
+        <div class="mosaic">
+          <figure class="m1"><img src="img/kenya/mida-creek.jpg" alt="Mida Creek" loading="lazy"><figcaption><b>Mida Creek</b> safari blu</figcaption></figure>
+          <figure class="m2"><img src="img/kenya/isola-robinson.jpg" alt="Acqua turchese davanti all'isola di Robinson" loading="lazy"><figcaption><b>Isola di Robinson</b> e la spiaggia dorata</figcaption></figure>
+          <figure class="m3"><img src="img/kenya/marafa.jpg" alt="Le rocce rosse del canyon di Marafa" loading="lazy"><figcaption><b>Canyon di Marafa</b></figcaption></figure>
+          <figure class="m4"><img src="img/kenya/gede.jpg" alt="Le rovine di Gede nella foresta" loading="lazy"><figcaption><b>Rovine di Gede</b></figcaption></figure>
+          <figure class="m5"><img src="img/kenya/malindi.jpg" alt="La colonna di Vasco da Gama a Malindi" loading="lazy"><figcaption><b>Malindi</b> il villaggio</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. RSVP -->
     <section class="slide slide-end" data-light>
       <div class="end-inner">
         <p class="eyebrow">Manca solo una cosa</p>
@@ -171,7 +209,7 @@
     <div class="hero-text">
       <p class="eyebrow">Venerdì 27 agosto 2027 · Oleggio</p>
       <h1 class="names names--site"><span>Giulia</span> <span class="amp">&amp;</span> <span>Mattia</span></h1>
-      <p class="hero-lead">Ci sposiamo al Borgo San Cristoforo, sulle rive del Ticino. Qui trovate tutto quello che serve sapere, e il modulo per dirci se ci sarete.</p>
+      <p class="hero-lead">…ci sposiamo, e vi aspettiamo al Borgo San Cristoforo. Qui trovate tutto quello che serve sapere, e il modulo per dirci se ci sarete.</p>
       <div class="hero-actions">
         <a class="btn btn-dark" href="#rsvp">Conferma la presenza</a>
         <button class="btn btn-line" type="button" data-deck-open>Rivedi la presentazione</button>
@@ -189,9 +227,9 @@
 
   <section class="sec sec-where" id="dove">
     <div class="where-text">
-      <p class="eyebrow">Dove</p>
+      <p class="eyebrow">Presso</p>
       <h2>Borgo San Cristoforo 1472</h2>
-      <p>Una stazione di posta del Quattrocento, dove si fermavano i barcaioli che attraversavano il Ticino. Oggi è un borgo immerso nel verde, con una chiesetta, una piazzetta, il vigneto e l'orto.</p>
+      <p>Una tenuta immersa nel verde, con un'atmosfera suggestiva ed elegante.</p>
       <dl class="facts">
         <div><dt>Indirizzo</dt><dd>Via Vecchia Ticino 16<br>28047 Oleggio (NO)</dd></div>
         <div><dt>Ingresso ospiti</dt><dd>Via Strera 101</dd></div>
@@ -215,29 +253,42 @@
     <p class="eyebrow">Programma</p>
     <h2>La giornata</h2>
     <ol class="timeline timeline--site">
-      <li><time>16:30</time><span>Cerimonia</span><small>Arrivate con una ventina di minuti d'anticipo.</small></li>
-      <li><time>18:00</time><span>Aperitivo in piazzetta</span><small>Tra gli alberi del borgo, al fresco.</small></li>
-      <li><time>20:00</time><span>Cena</span><small>Segnalateci allergie e intolleranze nel modulo.</small></li>
-      <li><time>22:30</time><span>Torta, e poi si balla</span><small>Fino a quando ci reggono le gambe.</small></li>
+      <li><time>16:30</time><span>Cerimonia in loco</span><small>Si consiglia l'arrivo con almeno 15 minuti di anticipo.</small></li>
+      <li><time>17:30</time><span>Aperitivo</span></li>
+      <li><time>19:30</time><span>Cena</span><small>Segnalateci allergie e intolleranze nel modulo.</small></li>
+      <li><time>22:00</time><span>Taglio della torta, e poi si balla</span></li>
     </ol>
-    <p class="note">Gli orari sono indicativi: li confermeremo più avanti.</p>
   </section>
 
   <section class="sec sec-trip" id="viaggio">
     <div class="trip-head">
       <div>
-        <p class="eyebrow">Viaggio di nozze</p>
-        <h2>Due settimane in Kenya</h2>
+        <p class="eyebrow">La nostra luna di miele</p>
+        <h2>Hakuna Matata!</h2>
+        <p class="trip-lead">Benvenuti in Kenya, dove la savana incontra l'oceano, la natura sorprende a ogni orizzonte e la vita segue il ritmo della meraviglia.</p>
       </div>
-      <p class="trip-dates"><span>Partenza<b>29 agosto 2027</b></span><span>Ritorno<b>12 settembre 2027</b></span></p>
+      <p class="trip-dates"><span>Partenza<b>5 settembre 2027</b></span><span>Ritorno<b>20 settembre 2027</b></span></p>
     </div>
+
+    <ol class="trip-plan">
+      <li><small>Giorno 1</small><span>Volo</span></li>
+      <li><small>Giorni 2–3</small><span>Safari Tsavo Est – Taita Hills</span></li>
+      <li><small>Giorno 4</small><span>Spostamento al villaggio Garoda, per goderci il mare e le spiagge</span></li>
+    </ol>
+
     <ol class="trip-list">
-      <li><figure><img src="img/kenya/nairobi-giraffe.jpg" alt="Giraffa al Giraffe Centre di Nairobi" loading="lazy"></figure><div><small>Giorni 1–2</small><h3>Nairobi</h3><p>Arrivo, e prima visita alle giraffe del Giraffe Centre.</p></div></li>
-      <li><figure><img src="img/kenya/amboseli-kilimanjaro.jpg" alt="Elefanti ad Amboseli con il Kilimanjaro" loading="lazy"></figure><div><small>Giorni 3–5</small><h3>Amboseli</h3><p>Elefanti, paludi e il Kilimanjaro all'orizzonte.</p></div></li>
-      <li><figure><img src="img/kenya/nakuru-fenicotteri.jpg" alt="Fenicotteri sul lago Nakuru" loading="lazy"></figure><div><small>Giorno 6</small><h3>Lago Nakuru</h3><p>Il lago rosa dei fenicotteri.</p></div></li>
-      <li><figure><img src="img/kenya/mara-gnu.jpg" alt="Mandria di gnu nel Maasai Mara" loading="lazy"></figure><div><small>Giorni 7–10</small><h3>Maasai Mara</h3><p>La migrazione degli gnu, i leoni, e un volo in mongolfiera all'alba.</p></div></li>
-      <li><figure><img src="img/kenya/lamu-dhow.jpg" alt="Dhow a Lamu" loading="lazy"></figure><div><small>Giorni 11–12</small><h3>Lamu</h3><p>L'isola senza auto, girata a piedi e in barca a vela.</p></div></li>
-      <li><figure><img src="img/kenya/diani-spiaggia.jpg" alt="Spiaggia di Diani" loading="lazy"></figure><div><small>Giorni 13–15</small><h3>Diani</h3><p>Sabbia bianca e oceano Indiano, prima di tornare a casa.</p></div></li>
+      <li><figure><img src="img/kenya/tsavo-elefanti.jpg" alt="Elefanti rossi nel parco dello Tsavo Est" loading="lazy"></figure><div><small>Giorni 2–3</small><h3>Safari Tsavo Est – Taita Hills</h3><p>Un safari alla ricerca di elefanti, zebre, bufali, giraffe e leoni!</p></div></li>
+      <li><figure><img src="img/kenya/campo-tendato.jpg" alt="Una tenda di un campo tendato nella savana" loading="lazy"></figure><div><small>Una notte</small><h3>Il campo tendato</h3><p>Un pernottamento nel campo tendato ci farà vivere un'esperienza indimenticabile!</p></div></li>
+      <li><figure><img src="img/kenya/watamu-spiaggia.jpg" alt="Spiaggia bianca e oceano a Watamu" loading="lazy"></figure><div><small>Dal giorno 4</small><h3>Villaggio Garoda</h3><p>Il mare e le spiagge dell'oceano Indiano.</p></div></li>
+    </ol>
+
+    <h3 class="trip-sub">Altre escursioni</h3>
+    <ol class="trip-list trip-list--small">
+      <li><figure><img src="img/kenya/mida-creek.jpg" alt="Mida Creek" loading="lazy"></figure><div><h3>Mida Creek</h3><p>Safari blu.</p></div></li>
+      <li><figure><img src="img/kenya/isola-robinson.jpg" alt="Acqua turchese davanti all'isola di Robinson" loading="lazy"></figure><div><h3>Isola di Robinson</h3><p>E la spiaggia dorata.</p></div></li>
+      <li><figure><img src="img/kenya/marafa.jpg" alt="Le rocce rosse del canyon di Marafa" loading="lazy"></figure><div><h3>Canyon di Marafa</h3></div></li>
+      <li><figure><img src="img/kenya/malindi.jpg" alt="La colonna di Vasco da Gama a Malindi" loading="lazy"></figure><div><h3>Malindi</h3><p>Il villaggio.</p></div></li>
+      <li><figure><img src="img/kenya/gede.jpg" alt="Le rovine di Gede nella foresta" loading="lazy"></figure><div><h3>Rovine di Gede</h3></div></li>
     </ol>
   </section>
 
@@ -360,7 +411,7 @@
   <p>27 · 08 · 2027</p>
   <details class="credits">
     <summary>Crediti foto</summary>
-    <p>Foto del Kenya da Wikimedia Commons: Ninaras (CC BY 4.0), Daniel Case (CC BY-SA 4.0), Thomas Fuhrmann (CC BY-SA 4.0), Nicor (CC BY 3.0), GioRan (CC BY-SA 4.0), Benh Lieu Song (CC BY-SA 3.0), Bingar1234 (CC BY-SA 4.0). Immagini satellitari: Esri, Maxar, Earthstar Geographics.</p>
+    <p>Foto del Kenya da Wikimedia Commons: Николай Максимович (CC BY 3.0, elefanti dello Tsavo), shankar s. (CC BY 2.0, campo tendato), Byrdyak (CC BY-SA 4.0, elefante rosso), Yakov Fedorov (CC BY-SA 4.0, zebre e leoni), McKay Savage (CC BY 2.0, giraffe), safaritravelplus (CC0, bufalo), Naturaltracksafaris (CC BY-SA 4.0, migrazione), Jenny Kellett (CC BY-SA 4.0, Watamu), Queen Asali (CC BY 4.0, Mida Creek), Luca Boldrini (CC BY 2.0, isola di Robinson), Dulisaid (CC BY-SA 4.0, Marafa), Mgiganteus (CC BY-SA 3.0, Gede), F. Fritzsche / malindi.info (CC BY-SA 3.0, Malindi). Immagini satellitari: Esri, Maxar, Earthstar Geographics.</p>
   </details>
 </footer>
 

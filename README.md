@@ -7,8 +7,12 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
 - **Prima visita**: parte da sola la presentazione a slide (rotella, frecce, swipe o pulsanti).
   Il browser si ricorda che l'ha vista e la volta dopo apre direttamente il sito.
 - **Rivederla**: pulsante "Rivedi la presentazione" nel menu, oppure il link `…/#presentazione`.
-- **Slide**: copertina che "entra" nella & → data → volo satellitare dal globo al borgo →
-  programma → rotta Malpensa–Nairobi sul globo → zoom dentro le foto del Kenya → riepilogo → RSVP.
+- **Slide**: copertina che "entra" nella & → conto alla rovescia e data → volo satellitare dal globo al borgo →
+  programma della giornata → luna di miele, rotta Malpensa–Mombasa sul globo → programma del viaggio →
+  safari Tsavo (elefanti, poi campo tendato) → animali del safari → migrazione → mare a Garoda →
+  altre escursioni → RSVP.
+- Nelle slide foto (`data-zoom`) ogni passo può scegliere la foto con `"i"` (0 = la prima `<img>`):
+  così una slide passa da una foto all'altra.
 
 ## File
 
@@ -25,10 +29,10 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
 ## Da completare
 
 1. **Chiave del form** (vedi sotto) in `js/config.js`.
-2. **Orari del programma**: quelli presenti (16:30, 18:00, 20:00, 22:30) sono inventati.
-   Compaiono due volte in `index.html` (slide "Il borgo" e sezione "Programma"),
+2. **Orari del programma** (16:30, 17:30, 19:30, 22:00): compaiono due volte in `index.html` (slide "Il borgo" e sezione "Programma"),
    più l'orario della cerimonia in `js/config.js` (serve al conto alla rovescia).
-3. **Date e tappe del viaggio**: 29 agosto → 12 settembre 2027 sono fittizie, come l'itinerario.
+3. **Viaggio**: 5 → 20 settembre 2027. La rotta sulla mappa arriva a Mombasa (`js/config.js`):
+   se il volo atterra altrove (es. Malindi), cambiate lì le coordinate.
 4. **Scadenza RSVP**: ora è "31 maggio 2027", in `js/config.js`.
 5. **Foto degli sposi** (facoltativa): salvatene una come `img/coppia.jpg` e comparirà
    sfumata dietro i nomi nella prima slide. Se il file non c'è, la slide resta tipografica.

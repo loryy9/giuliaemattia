@@ -18,6 +18,6 @@ window.WEDDING = {
   // Rotta del viaggio di nozze
   route: {
     from: { lng: 8.7231, lat: 45.6306 },   // Milano Malpensa
-    to:   { lng: 36.9278, lat: -1.3192 }    // Nairobi
+    to:   { lng: 39.5944, lat: -4.0348 }    // Mombasa
   }
 };

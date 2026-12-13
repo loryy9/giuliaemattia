@@ -96,8 +96,11 @@
   function applyStep(s, st, instant) {
     if (!s.dataset.zoom) return;
     var pts = JSON.parse(s.dataset.zoom), p = pts[st];
-    var img = s.querySelector(".zoom-stage img");
+    // una slide può avere più foto: ogni passo sceglie la sua con "i"
+    var imgs = s.querySelectorAll(".zoom-stage img");
+    var img = imgs[p.i || 0] || imgs[0];
     var stage = img.parentNode;
+    Array.prototype.forEach.call(imgs, function (im) { im.classList.toggle("is-on", im === img); });
 
     var place = function () {
       var W0 = stage.clientWidth, H0 = stage.clientHeight;
@@ -194,7 +197,7 @@
   function pt(c) { return { type: "Feature", geometry: { type: "Point", coordinates: [c.lng, c.lat] } }; }
   function line(coords) { return { type: "Feature", geometry: { type: "LineString", coordinates: coords } }; }
 
-  // arco di cerchio massimo Malpensa → Nairobi
+  // arco di cerchio massimo Malpensa → Mombasa
   var arc = (function () {
     var rad = Math.PI / 180, a = C.route.from, b = C.route.to;
     var la1 = a.lat * rad, lo1 = a.lng * rad, la2 = b.lat * rad, lo2 = b.lng * rad;
