@@ -8,9 +8,10 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
   Il browser si ricorda che l'ha vista e la volta dopo apre direttamente il sito.
 - **Rivederla**: pulsante "Rivedi la presentazione" nel menu, oppure il link `…/#presentazione`.
 - **Slide**: copertina che "entra" nella & → conto alla rovescia e data → volo satellitare dal globo al borgo →
-  programma della giornata → luna di miele, rotta Malpensa–Mombasa sul globo → programma del viaggio →
-  safari Tsavo (elefanti, poi campo tendato) → animali del safari → migrazione → mare a Garoda →
-  altre escursioni → RSVP.
+  programma della giornata → zoom-out continuo dal borgo al globo con il biglietto aereo (Malpensa–Mombasa) →
+  "Hakuna Matata, benvenuti in Kenya" con il programma del viaggio → safari Tsavo (elefanti, poi campo tendato) →
+  animali del safari → migrazione → mare a Garoda → altre escursioni → "Ma prima del viaggio… il matrimonio!" (RSVP).
+- Mentre si guarda la slide del programma, la mappa (nascosta) scarica già le immagini del volo verso il Kenya.
 - Nelle slide foto (`data-zoom`) ogni passo può scegliere la foto con `"i"` (0 = la prima `<img>`):
   così una slide passa da una foto all'altra.
 
