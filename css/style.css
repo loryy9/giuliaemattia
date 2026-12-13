@@ -322,6 +322,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timeline span { font-size: 18px; }
 .timeline small { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
 .slide-itinerary .timeline time { font-size: 24px; }
+.slide-itinerary .timeline time small { font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 6px; }
 .slide-itinerary .program-intro h2 { font-size: clamp(44px, 6vw, 80px); }
 .slide-program .timeline::before { transform: scaleY(0); transition: transform 1.4s var(--ease-out) .4s; }
 .slide-program.is-active .timeline::before { transform: none; }
@@ -753,11 +754,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .timeline time { font-size: 24px; }
   .timeline li { padding-bottom: 16px; }
   .program-intro p:last-child { font-size: 15px; }
+  .program-intro h2 { font-size: 26px; margin: 10px 0 14px; }
+  .slide-itinerary .program-intro h2 { font-size: 38px; }
+  .program-wrap { gap: 26px; }
+  .timeline small { font-size: 12.5px; }
+  .slide-itinerary .timeline time { font-size: 21px; }
+  .timeline span { font-size: 16px; }
   .zoom-caps { bottom: 100px; left: 22px; right: 22px; }
   .mosaic figcaption { font-size: 12px; padding: 24px 10px 8px; }
   .mosaic figcaption b { font-size: 18px; }
   .deck-hint { display: none; }
-  .deck-progress li { width: 14px; }
+  /* barra a tutta larghezza in cima, "Salta" subito sotto: niente sovrapposizioni */
+  .deck-progress { left: 12px; right: 12px; top: max(10px, env(safe-area-inset-top)); gap: 4px; }
+  .deck-progress li { flex: 1; width: auto; }
+  .deck-skip { top: calc(max(10px, env(safe-area-inset-top)) + 14px); right: 12px; padding: 7px 13px; font-size: 13px; }
   .timeline--site { grid-template-columns: 1fr; }
   .timeline--site::before { left: 0; top: 10px; bottom: 10px; right: auto; width: 1.5px; height: auto; }
   .timeline--site li { padding: 0 0 26px 30px; }
