@@ -48,8 +48,8 @@ Il modulo invia le risposte a [Web3Forms](https://web3forms.com), che le inoltra
 3. Incollatela in `js/config.js` al posto di `INSERISCI-QUI-LA-TUA-ACCESS-KEY`.
 4. Pubblicate il sito e fate una prova di invio.
 
-Ogni email ha come oggetto "Ci saranno: Mario Rossi (3 persone)" oppure "Non ci saranno: …",
-e contiene l'elenco degli ospiti con età, menu e allergie. Rispondendo all'email
+Ogni email ha come oggetto "Ci saranno: Mario Rossi (3 persone)" oppure "Non ci saranno: … (con i nomi di tutti)",
+e contiene l'elenco degli invitati (chi è bambino), più un riepilogo "Menu e allergie" persona per persona, pronto da girare al catering. Rispondendo all'email
 si scrive direttamente a chi ha compilato.
 
 La chiave è visibile nel codice della pagina: è normale, serve solo a inviare email

@@ -62,60 +62,84 @@
   tick();
   setInterval(tick, 30000);
 
-  /* ---------- modulo di conferma ---------- */
+  /* ---------- modulo di conferma ----------
+     1. chi compila scrive il suo nome e aggiunge gli altri invitati
+     2. sceglie sì / no
+     3. se sì, compare una scheda "menu e allergie" per ogni nome inserito */
   var form = $("#rsvpForm");
-  var guests = $("#guests");
-  var tpl = $("#guestTpl");
-  var guestsGroup = $("#guestsGroup");
-  var absentGroup = $("#absentGroup");
+  var people = $("#people");
+  var personTpl = $("#personTpl");
+  var diets = $("#diets");
+  var dietTpl = $("#dietTpl");
+  var dietGroup = $("#dietGroup");
   var status = $("#formStatus");
   var done = $("#rsvpDone");
   var refInput = form.elements.referente;
+  var nextId = 1;
+  var cards = {}; // id persona -> scheda menu e allergie
+
+  // elenco delle persone, chi compila per primo
+  function persons() {
+    var list = [{ id: "me", nome: refInput.value.trim(), bambino: false, label: "Tu" }];
+    $$(".person", people).forEach(function (row, i) {
+      list.push({
+        id: row.dataset.id,
+        nome: $("[data-k=nome]", row).value.trim(),
+        bambino: $("[data-k=bambino]", row).checked,
+        label: "Invitato " + (i + 1)
+      });
+    });
+    return list;
+  }
+
+  function renderDiets() {
+    var list = persons(), keep = {};
+    list.forEach(function (p) {
+      var card = cards[p.id];
+      if (!card) {
+        card = cards[p.id] = dietTpl.content.firstElementChild.cloneNode(true);
+        card.classList.add("is-new");
+        if (p.id === "me") card.classList.add("guest--me");
+      }
+      $(".guest-me", card).textContent = p.nome || p.label;
+      $(".chips", card).setAttribute("aria-label", "Menu e allergie di " + (p.nome || p.label));
+      diets.appendChild(card); // appendChild sposta: l'ordine segue quello dei nomi
+      keep[p.id] = true;
+    });
+    Object.keys(cards).forEach(function (id) {
+      if (!keep[id]) { diets.removeChild(cards[id]); delete cards[id]; }
+    });
+  }
 
   function renumber() {
-    $$(".guest", guests).forEach(function (g, i) { $(".guest-n", g).textContent = "Persona " + (i + 1); });
+    $$(".person", people).forEach(function (row, i) { $(".person-n", row).textContent = "Invitato " + (i + 1); });
   }
 
-  function addGuest(name, focus) {
-    var li = tpl.content.firstElementChild.cloneNode(true);
-    var nameInput = $("[data-k=nome]", li);
-    if (name) nameInput.value = name;
-    $(".guest-remove", li).addEventListener("click", function () {
-      li.remove();
+  function addPerson() {
+    var row = personTpl.content.firstElementChild.cloneNode(true);
+    row.dataset.id = String(nextId++);
+    row.classList.add("is-new");
+    $(".guest-remove", row).addEventListener("click", function () {
+      people.removeChild(row);
       renumber();
+      renderDiets();
     });
-    li.classList.add("is-new");
-    guests.appendChild(li);
+    people.appendChild(row);
     renumber();
-    if (focus) nameInput.focus();
-    return li;
+    renderDiets();
+    $("[data-k=nome]", row).focus();
   }
 
-  // la prima riga si compila col nome di chi risponde, finché non viene modificata a mano
-  refInput.addEventListener("input", function () {
-    var first = $(".guest [data-k=nome]", guests);
-    if (first && first.dataset.auto === "1") first.value = refInput.value;
-  });
-  guests.addEventListener("input", function (e) {
-    if (e.target.matches("[data-k=nome]")) e.target.dataset.auto = "0";
-    var f = e.target.closest(".field");
-    f && f.classList.remove("has-error");
-  });
+  $("#addGuest").addEventListener("click", addPerson);
+  refInput.addEventListener("input", renderDiets);
+  people.addEventListener("input", renderDiets);
 
   $$("input[name=partecipa]", form).forEach(function (r) {
     r.addEventListener("change", function () {
-      var yes = form.elements.partecipa.value === "si";
-      guestsGroup.hidden = !yes;
-      absentGroup.hidden = yes;
+      dietGroup.hidden = form.elements.partecipa.value !== "si";
       $(".choice", form).classList.remove("has-error");
-      if (yes && !guests.children.length) {
-        var li = addGuest(refInput.value.trim());
-        $("[data-k=nome]", li).dataset.auto = "1";
-      }
     });
   });
-
-  $("#addGuest").addEventListener("click", function () { addGuest("", true); });
 
   form.addEventListener("input", function (e) {
     var f = e.target.closest(".field");
@@ -133,25 +157,25 @@
     if (!refInput.value.trim()) bad.push(refInput);
     var email = form.elements.email;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) bad.push(email);
-    var p = form.elements.partecipa.value;
-    if (!p) { $(".choice", form).classList.add("has-error"); bad.push(form.elements.partecipa[0]); }
-    if (p === "si") {
-      $$("[data-k=nome]", guests).forEach(function (i) { if (!i.value.trim()) bad.push(i); });
-    }
+    $$(".person [data-k=nome]", people).forEach(function (i) { if (!i.value.trim()) bad.push(i); });
+    if (!form.elements.partecipa.value) { $(".choice", form).classList.add("has-error"); bad.push(form.elements.partecipa[0]); }
     bad.forEach(function (el) { var f = el.closest(".field"); f && f.classList.add("has-error"); });
     return bad;
   }
 
   function collectGuests() {
-    return $$(".guest", guests).map(function (g) {
+    return persons().map(function (p) {
+      var card = cards[p.id];
       return {
-        nome: $("[data-k=nome]", g).value.trim(),
-        eta: $("[data-k=eta]", g).value,
-        menu: $("[data-k=menu]", g).value,
-        note: $("[data-k=note]", g).value.trim()
+        nome: p.nome,
+        bambino: p.bambino,
+        dieta: card ? $$("[data-diet]:checked", card).map(function (c) { return c.value; }) : [],
+        note: card ? $("[data-k=note]", card).value.trim() : ""
       };
     });
   }
+
+  renderDiets();
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -168,29 +192,33 @@
     }
 
     var yes = form.elements.partecipa.value === "si";
-    var list = yes ? collectGuests() : [];
+    var list = collectGuests();
     var ref = refInput.value.trim();
-    var adults = list.filter(function (g) { return g.eta === "Adulto"; }).length;
+    var kids = list.filter(function (g) { return g.bambino; }).length;
 
     var data = {
       access_key: C.web3formsKey,
       subject: yes
         ? "Ci saranno: " + ref + " (" + list.length + (list.length === 1 ? " persona)" : " persone)")
-        : "Non ci saranno: " + ref,
+        : "Non ci saranno: " + ref + (list.length > 1 ? " (" + list.length + " persone)" : ""),
       from_name: "Sito Giulia & Mattia",
       email: form.elements.email.value.trim(),
       "Chi risponde": ref,
-      "Telefono": form.elements.telefono.value.trim() || "-",
       "Partecipa": yes ? "Sì" : "No",
       botcheck: form.elements.botcheck.checked
     };
     if (yes) {
-      data["Numero persone"] = list.length + " (adulti " + adults + ", bambini/ragazzi " + (list.length - adults) + ")";
+      data["Numero persone"] = list.length + " (adulti " + (list.length - kids) + ", bambini " + kids + ")";
       data["Ospiti"] = list.map(function (g, i) {
-        return (i + 1) + ". " + g.nome + " | " + g.eta + " | " + g.menu + (g.note ? " | " + g.note : "");
+        var needs = g.dieta.concat(g.note ? ["Note: " + g.note] : []);
+        return (i + 1) + ". " + g.nome + (g.bambino ? " (bambino/a)" : "") + " | " + (needs.length ? needs.join(", ") : "nessuna esigenza");
       }).join("\n");
+      var withNeeds = list.filter(function (g) { return g.dieta.length || g.note; });
+      data["Menu e allergie"] = withNeeds.length
+        ? withNeeds.map(function (g) { return g.nome + ": " + g.dieta.concat(g.note ? [g.note] : []).join(", "); }).join("\n")
+        : "Nessuna esigenza";
     } else {
-      data["Per conto di"] = form.elements.assenti.value.trim() || "-";
+      data["Persone"] = list.map(function (g) { return g.nome; }).join(", ");
     }
     data["Messaggio"] = form.elements.messaggio.value.trim() || "-";
 
@@ -222,9 +250,10 @@
 
   $("#rsvpAgain").addEventListener("click", function () {
     form.reset();
-    guests.innerHTML = "";
-    guestsGroup.hidden = true;
-    absentGroup.hidden = true;
+    $$(".person", people).forEach(function (row) { people.removeChild(row); });
+    Object.keys(cards).forEach(function (id) { diets.removeChild(cards[id]); delete cards[id]; });
+    renderDiets();
+    dietGroup.hidden = true;
     done.hidden = true;
     form.hidden = false;
     refInput.focus();

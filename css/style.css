@@ -587,7 +587,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trip-list h3 { font-size: 30px; margin: 4px 0 6px; }
 .trip-list p { color: rgba(255,252,250,.75); font-size: 16px; max-width: 34ch; }
 .trip-lead { color: rgba(255,252,250,.8); max-width: 52ch; margin-top: 14px; }
-.trip-plan { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid rgba(255,252,250,.2); }
+.trip-plan { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid rgba(255,252,250,.2); }
 .trip-plan li { display: grid; gap: 4px; padding-top: 18px; }
 .trip-plan small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .trip-plan span { font-family: var(--display); font-size: 22px; line-height: 1.3; }
@@ -607,7 +607,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .f-group legend i, .field i { font-family: var(--body); font-style: normal; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
 .f-help { font-size: 14px; color: var(--ink-soft); margin: -6px 0 14px; }
 .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.f-row .field:first-child { grid-column: 1 / -1; }
 .field { display: grid; gap: 5px; }
 .field > span { font-size: 14px; font-weight: 500; }
 .field input, .field select, .field textarea {
@@ -646,19 +645,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .guest {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 10px 12px;
-  padding: 18px 50px 18px 18px;
+  gap: 14px;
+  padding: 20px 18px 18px;
   border: 1px solid var(--linea);
   border-radius: var(--r-m);
   background: #fff;
 }
-.guest-n { position: absolute; top: -10px; left: 14px; padding: 0 6px; background: #fff; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--malva-scuro); }
+.guest--me { background: var(--carta); }
+.people { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+.person { display: flex; align-items: end; gap: 10px; }
+.person .field { flex: 1; }
+.person .chip span { padding: 11px 14px; }
+.person .guest-remove { position: static; flex: none; margin-bottom: 6px; }
+.person.is-new { animation: guestIn .45s var(--ease-out); }
+.guest-me { flex: 1; font-family: var(--display); font-size: 24px; line-height: 1.2; color: var(--cacao); padding-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1.5px solid var(--linea);
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.chip span:hover { border-color: var(--rosa); }
+.chip input:checked + span { background: var(--rosa-chiaro); border-color: var(--rosa-scuro); color: var(--cacao); }
+.chip input:checked + span::before { content: "✓"; font-weight: 700; color: var(--rosa-scuro); }
+.chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(249,165,181,.7); }
 .field--wide { grid-column: 1 / -1; }
-.guest-remove { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); transition: background-color .2s, color .2s; }
+.guest-remove { position: absolute; top: 14px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); transition: background-color .2s, color .2s; }
 .guest-remove:hover { background: var(--cipria); color: var(--errore); }
 .guest-remove svg { width: 18px; height: 18px; }
-.guest:only-child .guest-remove { display: none; }
 .guest.is-new { animation: guestIn .45s var(--ease-out); }
 @keyframes guestIn { from { opacity: 0; transform: translateY(-8px); } }
 .hp { position: absolute; left: -9999px; }
@@ -748,8 +771,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .trip-dates { width: 100%; }
   .trip-dates span { flex: 1; }
   .f-row, .choice { grid-template-columns: 1fr; }
-  .guest { grid-template-columns: 1fr 1fr; padding-right: 18px; padding-top: 24px; }
-  .guest .field:first-of-type { grid-column: 1 / -1; padding-right: 30px; }
+  .person { flex-wrap: wrap; }
+  .person .field { flex-basis: calc(100% - 50px); }
+  .person .guest-remove { order: 2; }
+  .person .chip { order: 3; }
   .facts div { grid-template-columns: 1fr; gap: 2px; }
 }
 
