@@ -34,7 +34,7 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
    più l'orario della cerimonia in `js/config.js` (serve al conto alla rovescia).
 3. **Viaggio**: 5 → 20 settembre 2027. La rotta sulla mappa arriva a Mombasa (`js/config.js`):
    se il volo atterra altrove (es. Malindi), cambiate lì le coordinate.
-4. **Scadenza RSVP**: ora è "31 maggio 2027", in `js/config.js`.
+4. **Scadenza RSVP**: ora è "15 giugno 2027", in `js/config.js`.
 5. **Foto degli sposi** (facoltativa): salvatene una come `img/coppia.webp` e comparirà
    sfumata dietro i nomi nella prima slide. Se il file non c'è, la slide resta tipografica.
 

@@ -6,11 +6,11 @@ window.WEDDING = {
   date: "2027-08-27T16:30:00+02:00",
 
   // Scadenza per le risposte, mostrata nel testo
-  rsvpDeadline: "31 maggio 2027",
+  rsvpDeadline: "15 giugno 2027",
 
   // Chiave Web3Forms: la ricevete gratis su https://web3forms.com
   // inserendo l'email degli sposi. Vedi README.md.
-  web3formsKey: "INSERISCI-QUI-LA-TUA-ACCESS-KEY",
+  web3formsKey: "32285a72-7f01-453c-873b-194407756a8f",
 
   // Coordinate del Borgo San Cristoforo 1472 (da OpenStreetMap)
   venue: { lng: 8.65699, lat: 45.59518 },

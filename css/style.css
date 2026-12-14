@@ -332,6 +332,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide-program.is-active .timeline li:nth-child(2) { transition-delay: .75s; }
 .slide-program.is-active .timeline li:nth-child(3) { transition-delay: 1s; }
 .slide-program.is-active .timeline li:nth-child(4) { transition-delay: 1.25s; }
+.slide-program.is-active .timeline li:nth-child(5) { transition-delay: 1.5s; }
 
 /* --- zoom nelle foto --- */
 .slide-zoom { padding: 0; background: var(--cacao-notte); overflow: hidden; }
@@ -586,7 +587,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trip-list h3 { font-size: 30px; margin: 4px 0 6px; }
 .trip-list p { color: rgba(255,252,250,.75); font-size: 16px; max-width: 34ch; }
 .trip-lead { color: rgba(255,252,250,.8); max-width: 52ch; margin-top: 14px; }
-.trip-plan { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid rgba(255,252,250,.2); }
+.trip-plan { list-style: none; margin: 0 0 60px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; border-top: 1px solid rgba(255,252,250,.2); }
 .trip-plan li { display: grid; gap: 4px; padding-top: 18px; }
 .trip-plan small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .trip-plan span { font-family: var(--display); font-size: 22px; line-height: 1.3; }
@@ -744,7 +745,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ticket-stub b br { display: none; }
   .ticket-code { display: none; }
   .ticket-route { margin: 12px 0; }
-  .ticket-dates b { font-size: 18px; }
+  .ticket-dates { gap: 8px; }
+  .ticket-dates div { padding: 8px 10px; }
+  .ticket-dates b { font-size: 16px; line-height: 1.25; display: block; }
   .slide-map { place-items: end stretch; }
   .timeline time { font-size: 24px; }
   .timeline li { padding-bottom: 16px; }
@@ -755,6 +758,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .timeline small { font-size: 12.5px; }
   .slide-itinerary .timeline time { font-size: 21px; }
   .timeline span { font-size: 16px; }
+  .slide-itinerary .program-wrap { gap: 18px; }
+  .slide-itinerary .program-intro h2 { font-size: 32px; margin: 8px 0 10px; }
+  .slide-itinerary .program-intro p:last-child { font-size: 14px; line-height: 1.45; }
+  .slide-itinerary .timeline li { padding-bottom: 12px; }
+  .slide-itinerary .timeline time { font-size: 19px; }
+  .slide-itinerary .timeline span { font-size: 15px; line-height: 1.35; }
   .zoom-caps { bottom: 100px; left: 22px; right: 22px; }
   .mosaic figcaption { font-size: 12px; padding: 24px 10px 8px; }
   .mosaic figcaption b { font-size: 18px; }
