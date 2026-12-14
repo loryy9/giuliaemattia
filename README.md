@@ -1,4 +1,4 @@
-# Giulia & Mattia · 27 agosto 2027
+# Mattia & Giulia · 27 agosto 2027
 
 Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funziona.
 
@@ -25,7 +25,7 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
 | `js/site.js` | Menu, conto alla rovescia, modulo di conferma |
 | `css/style.css` | Grafica |
 | `img/logo/` | Il monogramma MG ricavato dal PDF, in due ori (scuro per fondi chiari, chiaro per il verde) + favicon |
-| `img/kenya/` | Foto del viaggio (Wikimedia Commons, licenze libere: crediti nel footer) |
+| `img/kenya/` | Foto del viaggio (Wikimedia Commons), in WebP compresso |
 
 ## Da completare
 
@@ -35,7 +35,7 @@ Sito statico (HTML, CSS, JavaScript, senza build). Si apre `index.html` e funzio
 3. **Viaggio**: 5 → 20 settembre 2027. La rotta sulla mappa arriva a Mombasa (`js/config.js`):
    se il volo atterra altrove (es. Malindi), cambiate lì le coordinate.
 4. **Scadenza RSVP**: ora è "31 maggio 2027", in `js/config.js`.
-5. **Foto degli sposi** (facoltativa): salvatene una come `img/coppia.jpg` e comparirà
+5. **Foto degli sposi** (facoltativa): salvatene una come `img/coppia.webp` e comparirà
    sfumata dietro i nomi nella prima slide. Se il file non c'è, la slide resta tipografica.
 
 ## Ricevere le risposte via email, gratis: Web3Forms
@@ -61,7 +61,7 @@ l'indirizzo email (o un alias) nel codice e manda un'email di conferma al primo 
 ## Pubblicare il sito gratis
 
 - **Netlify Drop**: andate su https://app.netlify.com/drop e trascinate la cartella. Fatto.
-  Potete poi cambiare il nome in qualcosa come `giulia-e-mattia.netlify.app`.
+  Potete poi cambiare il nome in qualcosa come `mattia-e-giulia.netlify.app`.
 - **GitHub Pages**: caricate i file in un repository e attivate Pages dalle impostazioni.
 
 ## Provarlo in locale

@@ -201,7 +201,7 @@
       subject: yes
         ? "Ci saranno: " + ref + " (" + list.length + (list.length === 1 ? " persona)" : " persone)")
         : "Non ci saranno: " + ref + (list.length > 1 ? " (" + list.length + " persone)" : ""),
-      from_name: "Sito Giulia & Mattia",
+      from_name: "Sito Mattia & Giulia",
       email: form.elements.email.value.trim(),
       "Chi risponde": ref,
       "Partecipa": yes ? "Sì" : "No",

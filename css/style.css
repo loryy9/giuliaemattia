@@ -1,5 +1,5 @@
 /* ============================================================
-   Giulia & Mattia — 27.08.2027
+   Mattia & Giulia — 27.08.2027
    Palette presa dagli inviti: carta bianca calda, oro dei nomi,
    marrone del testo, rosa dei fiori ad acquerello, malva della busta,
    cacao del sigillo con la rosa.
@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* --- copertina --- */
 .slide-cover { background: var(--carta); color: var(--cacao); overflow: hidden; }
-.cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; }
+.cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; opacity: .22; }
 .cover-inner { position: relative; text-align: center; display: grid; justify-items: center; }
 .cover-logo { width: min(46vh, 74vw); height: auto; aspect-ratio: 1200 / 1180; }
 .names.names--cover { flex-direction: row; gap: 0 .3em; font-size: clamp(30px, 5vw, 60px); letter-spacing: .1em; margin: 18px 0 12px; }
@@ -557,20 +557,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .where-map { min-height: 420px; border-radius: var(--r-m); overflow: hidden; background: var(--carta); }
 .where-map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; filter: saturate(.85); }
 
-.sec-program { background: var(--malva); color: var(--carta); }
-.sec-program .eyebrow { color: var(--rosa-chiaro); }
-.sec-program h2 { color: var(--carta); }
-.sec-program .note { color: rgba(255,252,250,.8); }
-.sec-program .timeline::before { background: var(--rosa-chiaro); }
-.sec-program .timeline li::before { background: var(--malva); border-color: var(--rosa-chiaro); }
-.sec-program .timeline time { color: var(--rosa-chiaro); }
+.sec-program { background: var(--cipria); color: var(--ink); }
+.sec-program .eyebrow { color: var(--malva-scuro); }
+.sec-program .timeline::before { background: var(--rosa-scuro); }
+.sec-program .timeline li::before { background: var(--cipria); border-color: var(--rosa-scuro); }
+.sec-program .timeline time { color: var(--rosa-scuro); }
 .timeline--site { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 40px; }
 .timeline--site::before { left: 0; right: 0; top: 16px; bottom: auto; width: auto; height: 1.5px; }
 .timeline--site li { padding: 44px 24px 0 0; }
 .timeline--site li::before { left: 0; top: 11px; }
 .timeline--site time { font-size: 40px; }
 .timeline--site span { font-size: 19px; font-weight: 700; margin: 6px 0 4px; }
-.timeline--site small { font-size: 15px; color: rgba(255,252,250,.88); }
+.timeline--site small { font-size: 15px; color: var(--ink-soft); }
 
 .sec-trip { background: var(--cacao-notte); color: var(--carta); }
 .sec-trip .eyebrow { color: var(--oro); }
@@ -694,9 +692,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rsvp-done p { color: var(--ink-soft); margin-bottom: 22px; }
 
 .footer { text-align: center; padding: 70px 20px 50px; background: var(--cacao); color: rgba(255,252,250,.75); font-size: 14px; }
-.credits { max-width: 640px; margin: 24px auto 0; font-size: 12px; }
-.credits summary { cursor: pointer; color: rgba(255,252,250,.6); }
-.credits p { margin-top: 10px; line-height: 1.5; }
 
 /* ============================================================
    RESPONSIVE
